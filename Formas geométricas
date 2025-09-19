@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Jogo das Formas Geométricas</title>
+</head>
+<body>
+    <script>
+        // Função para verificar se um número é par ou ímpar
+        function verificarParOuImpar(numero) {
+            if (Math.floor(numero) % 2 === 0) {
+                alert("Parabéns! O resultado é par! 🎉");
+            } else {
+                alert("Que pena! O resultado é ímpar. Você perdeu o jogo. 😢");
+            }
+        }
+
+        // Solicita a forma geométrica
+        const forma = prompt("Escolha uma forma geométrica: quadrado, retângulo ou círculo").toLowerCase();
+        let area = 0;
+
+        if (forma === "quadrado") {
+            const lado = parseFloat(prompt("Digite o valor do lado do quadrado:"));
+            area = lado * lado;
+
+        } else if (forma === "retângulo") {
+            const base = parseFloat(prompt("Digite o valor da base do retângulo:"));
+            const altura = parseFloat(prompt("Digite o valor da altura do retângulo:"));
+            area = base * altura;
+
+        } else if (forma === "círculo" || forma === "circulo") {
+            const raio = parseFloat(prompt("Digite o valor do raio do círculo:"));
+            area = Math.PI * Math.pow(raio, 2);
+
+        } else {
+            alert("Forma inválida! Por favor, escolha entre quadrado, retângulo ou círculo.");
+        }
+
+        // Verifica se uma área válida foi calculada
+        if (area > 0) {
+            const areaFormatada = area.toFixed(2);
+            alert(`A área do ${forma} é: ${areaFormatada}`);
+            verificarParOuImpar(area);
+        }
+    </script>
+</body>
+</html>
